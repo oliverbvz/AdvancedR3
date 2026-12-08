@@ -1,6 +1,6 @@
 ---
 title: "Draft Quarto document"
-author: "Your Name"
+author: "Oliver Bonde van Zwol"
 format: html
 ---
 

@@ -46,3 +46,36 @@ create_table_descriptive_stats <- function(data) {
 
 create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
+
+## Plot of counts
+
+```{r}
+
+cv_risk |> 
+  select(where(is.logical)) |> 
+  pivot_longer(everything()) |> 
+  ggplot(aes(x = value)) +
+  geom_bar() +
+  facet_wrap(vars(name))
+
+```
+
+```{r}
+
+create_plot_counts <- function(data){
+  data |> 
+  dplyr::select(tidyselect::where(is.logical)) |> 
+  pivot_longer(tidyselect::everything()) |> 
+  ggplot2::ggplot(aes(x = value)) +
+  geom_bar() +
+  facet_wrap(vars(name))
+  
+
+}
+  
+
+create_plot_counts(targets::tar_read(cv_risk))
+
+```
+
+

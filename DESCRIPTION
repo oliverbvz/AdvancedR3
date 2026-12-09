@@ -12,6 +12,7 @@ Imports:
     glue,
     here,
     knitr,
+    snakecase,
     stringr,
     tarchetypes,
     targets,

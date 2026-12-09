@@ -2,7 +2,7 @@ name|type|data|command|depend|seed|path|time|size|bytes|format|repository|iterat
 data_file|stem|81c48b66a2c359af|60a2c80039c2d770|2c530c1562a7fbd1|-679625259|data/cv-risk.csv|t20759.47796182s|s55348b|55348|file|local|vector|||0||
 cv_risk|stem|72ddeb539ead81a3|7c422b644919eedf|6f4ac9583042cd7c|1068222765||t20795.5455906843s|s15500b|15500|rds|local|vector|||1.41||
 table_descriptive_stats|stem|8f59b21180080be8|ccf11ef3a393cfb8|82f387fd278541bb|1291134815||t20796.3624973393s|s364b|364|rds|local|vector|||2.57||
-plot_counts|stem|d0208f7090aa87a3|e55826817b5e1902|538483cb62d2564e|1921648811||t20796.3856589445s|s154818b|154818|rds|local|vector|||2.99||
-create_plot_counts|function|54d5cbcd06b86c07
+create_plot_counts|function|5e52b460cb21e976
 create_table_descriptive_stats|function|80c4690637ef13d1
-report|stem|a1835ee828479140|16668cff52c9e773|7763f2bca1257533|787668912|docs/report.html*docs/report.qmd|t20796.3899972062s|s23267b|23267|file|local|vector|||38.46||
+plot_counts|stem|d961cc85a1fccc81|e55826817b5e1902|3bbee1dd7408af2b|1921648811||t20796.4055421515s|s310290b|310290|rds|local|vector|||2.34||
+report|stem|5491f3ef6c1ac8d2|16668cff52c9e773|66063cae288d758f|787668912|docs/report.html*docs/report.qmd|t20796.4058121146s|s23783b|23783|file|local|vector|||23.21||

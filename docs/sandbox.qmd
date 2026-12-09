@@ -2,6 +2,8 @@
 title: "Draft Quarto document"
 author: "Oliver Bonde van Zwol"
 format: html
+editor_options: 
+  chunk_output_type: console
 ---
 
 ## Header 1
@@ -89,6 +91,26 @@ create_plot_counts <- function(data){
   
 
 create_plot_counts(targets::tar_read(cv_risk))
+
+```
+
+## Building up one model
+
+```{r}
+model <- outcome_death ~ score2_10y
+#str(model) shows that the model is a formula
+#all.vars(model) shows all variables in the model
+
+
+data <- cv_risk
+
+subsetted_data <- data |> 
+  select(all.vars(model))
+
+transformed_data <- subsetted_data |> 
+  mutate(
+    dplyr::across(tidyselect::where(is.numeric), \(x) as.vector(scale(x)))
+  )
 
 ```
 

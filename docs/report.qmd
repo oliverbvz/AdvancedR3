@@ -33,7 +33,7 @@ tar_read(table_descriptive_stats) |>
 
 ```{r}
 #| label: fig-plot-counts
-#| fig-cap: "Bar graphs showing the different variables"
+#| fig-cap: "Bar graphs showing the counts of the different variables"
 
 
 tar_read(plot_counts)

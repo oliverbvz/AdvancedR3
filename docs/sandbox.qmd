@@ -52,66 +52,73 @@ create_table_descriptive_stats(targets::tar_read(cv_risk))
 ## Plot of counts
 
 ```{r}
-
-cv_risk |> 
-  select(where(is.logical)) |> 
-  pivot_longer(everything()) |> 
+cv_risk |>
+  select(where(is.logical)) |>
+  pivot_longer(everything()) |>
   ggplot(aes(x = value)) +
   geom_bar() +
   facet_wrap(vars(name))
-
 ```
 
 ```{r}
-
 #' Bar plot function
 #'
 #' @param data a dataframe (here cv_risk is used)
 #'
 #' @returns bar plots of the logical variables
-create_plot_counts <- function(data){
-  data |> 
-  dplyr::select(tidyselect::where(is.logical)) |> 
-  pivot_longer(tidyselect::everything()) |>
-  dplyr::mutate(
-    name = snakecase::to_sentence_case(name)
-  ) |> 
-  ggplot2::ggplot(ggplot2::aes(x = value, fill = value)) +
-  ggplot2::geom_bar() +
-  ggplot2::facet_wrap(ggplot2::vars(name)) +
-  ggplot2::scale_fill_viridis_d() +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(legend.position = "none") +
-  ggplot2::labs(
-    x = "Binary value",
-    y = "Count"
-  )
-  
+create_plot_counts <- function(data) {
+  data |>
+    dplyr::select(tidyselect::where(is.logical)) |>
+    pivot_longer(tidyselect::everything()) |>
+    dplyr::mutate(
+      name = snakecase::to_sentence_case(name)
+    ) |>
+    ggplot2::ggplot(ggplot2::aes(x = value, fill = value)) +
+    ggplot2::geom_bar() +
+    ggplot2::facet_wrap(ggplot2::vars(name)) +
+    ggplot2::scale_fill_viridis_d() +
+    ggplot2::theme_minimal() +
+    ggplot2::theme(legend.position = "none") +
+    ggplot2::labs(
+      x = "Binary value",
+      y = "Count"
+    )
 }
-  
+
 
 create_plot_counts(targets::tar_read(cv_risk))
-
 ```
 
 ## Building up one model
 
 ```{r}
 model <- outcome_death ~ score2_10y
-#str(model) shows that the model is a formula
-#all.vars(model) shows all variables in the model
+# str(model) shows that the model is a formula
+# all.vars(model) shows all variables in the model
 
 
 data <- cv_risk
 
-subsetted_data <- data |> 
+subsetted_data <- data |>
   select(all.vars(model))
 
-transformed_data <- subsetted_data |> 
+transformed_data <- subsetted_data |>
   mutate(
     dplyr::across(tidyselect::where(is.numeric), \(x) as.vector(scale(x)))
   )
-
 ```
 
+```{r}
+fitted_model <- glm(
+  formula = model,
+  data = transformed_data,
+  family = binomial(link = logit)
+)
 
+
+fitted_model |>
+  broom::tidy(exponentiate = TRUE) |>
+  mutate(
+    model = deparse(model, width.cutoff = 200), .before = everything()
+  )
+```

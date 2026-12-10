@@ -46,6 +46,45 @@ tar_read(plot_counts)
 #| tbl-cap: "Results of the logistic regression model."
 
 tar_read(model_results) |>
-  filter(str_detect(predictor, term)) |>
-  select(-term, -statistic, -p.value)
+  # To round columns for task 1.
+  dplyr::mutate(across(
+    tidyselect::where(is.numeric),
+    \(x) round(x, digits = 2)
+  )) |>
+  # Or if the function was made for task 1.
+  # round_numeric_columns(2) |>
+  dplyr::mutate(
+    # If doing task 4.
+    adjustments = purrr::map_chr(model, \(model) {
+      stringr::word(model, start = 5:20) |>
+        stringr::str_subset("\\+", negate = TRUE) |>
+        stringr::str_c(collapse = ", ")
+    }),
+    # To join the column values for task 2.
+    estimate_se = glue::glue("{estimate} ({std.error})"),
+    .after = model
+  ) |>
+  dplyr::filter(predictor == term) |>
+  # Add to previous drop code to include estimate and std.error for task 2.
+  dplyr::select(-term, -statistic, -p.value, -estimate, -std.error, -model) |>
+  # If task 4 was done.
+  # select(-model) |>
+  # Renaming columns for task 3.
+  dplyr::rename(
+    `Estimate (SE)` = estimate_se,
+    Outcome = outcome,
+    # If task 4 was done.
+    # Adjustments = adjustments,
+    Predictor = predictor
+  ) |> 
+  dplyr::mutate(
+    Outcome = Outcome |> 
+      stringr::str_replace_all("_", " ")
+  ) |> 
+  dplyr::mutate(
+    Predictor = Predictor |> 
+      stringr::str_replace_all("_", " ")
+  ) |> 
+  knitr::kable()
+
 ```

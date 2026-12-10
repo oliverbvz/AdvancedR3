@@ -88,3 +88,13 @@ tar_read(model_results) |>
   knitr::kable()
 
 ```
+
+## Result: Model plot
+
+
+```{r}
+
+tar_read(plot_model_results)
+
+```
+

@@ -114,7 +114,7 @@ create_plot_model_results <- function(results) {
   results |>
     # Plot code here:
     dplyr::filter(stringr::str_detect(term, predictor)) |>
-    dplyr::mutate(model = case_when(
+    dplyr::mutate(model = dplyr::case_when(
       stringr::str_count(model, "\\w+") > 3 ~ "Adjusted",
       .default = "Unadjusted"
     )) |>

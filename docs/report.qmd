@@ -46,8 +46,6 @@ tar_read(plot_counts)
 #| tbl-cap: "Results of the logistic regression model."
 
 tar_read(model_results) |>
-  knitr::kable()
-
+  filter(str_detect(predictor, term)) |>
+  select(-term, -statistic, -p.value)
 ```
-
-

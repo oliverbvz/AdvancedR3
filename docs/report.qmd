@@ -38,3 +38,16 @@ tar_read(table_descriptive_stats) |>
 
 tar_read(plot_counts)
 ```
+
+## Results: Table of model estimates
+
+```{r}
+#| label: tbl-model-results
+#| tbl-cap: "Results of the logistic regression model."
+
+tar_read(model_results) |>
+  knitr::kable()
+
+```
+
+
